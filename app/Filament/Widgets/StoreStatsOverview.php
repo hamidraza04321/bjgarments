@@ -33,7 +33,10 @@ class StoreStatsOverview extends StatsOverviewWidget
             Stat::make('Pending orders', number_format($metrics->pendingOrders()))
                 ->description('Waiting for confirmation')
                 ->descriptionIcon(Heroicon::OutlinedClock)
-                ->color('warning'),
+                ->color('warning')
+                ->url(auth()->user()?->can('viewAny', \App\Models\Order::class)
+                    ? \App\Filament\Resources\Orders\OrderResource::getUrl('index', ['tab' => 'pending'])
+                    : null),
 
             Stat::make('Products', number_format($metrics->productsCount()))
                 ->description($metrics->lowStockCount().' low or out of stock')

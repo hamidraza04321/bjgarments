@@ -3,6 +3,7 @@
 namespace App\Providers\Filament;
 
 use App\Filament\Pages\Auth\Login;
+use App\Http\Controllers\Admin\PrintOrdersController;
 use App\Support\Brand;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use Filament\Http\Middleware\Authenticate;
@@ -19,6 +20,7 @@ use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\HtmlString;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
@@ -73,6 +75,12 @@ class AdminPanelProvider extends PanelProvider
             ->authMiddleware([
                 Authenticate::class,
             ])
+            // Bell icon with new-order alerts, checked every 30 seconds.
+            ->databaseNotifications()
+            ->databaseNotificationsPolling('30s')
+            ->authenticatedRoutes(function (): void {
+                Route::get('print/orders', PrintOrdersController::class)->name('orders.print');
+            })
             ->plugins([
                 FilamentShieldPlugin::make()
                     ->navigationGroup('Users & Roles')

@@ -42,6 +42,17 @@ return [
         'delivery_days' => env('STORE_DELIVERY_DAYS', '3–5 working days'),
     ],
 
+    // Suggested in the admin when an order is shipped (any name can be typed).
+    'couriers' => ['TCS', 'Leopards', 'M&P', 'PostEx', 'Trax', 'Call Courier', 'BlueEx', 'Daewoo FastEx', 'Pakistan Post', 'Own rider'],
+
+    // WhatsApp messages staff send from an order. Placeholders:
+    // {name} {order} {total} {store} {courier} {tracking} {link}
+    'whatsapp_messages' => [
+        'confirm' => "Assalam-o-Alaikum {name}! Thank you for shopping with {store}.\nWe received your order {order} for {total} (Cash on Delivery).\nPlease reply YES to confirm it.",
+        'shipped' => "Hi {name}, your order {order} is on its way with {courier}.\nTracking number: {tracking}\nPlease keep {total} ready for the rider. Track it here: {link}",
+        'general' => "Hi {name}, this is {store} about your order {order}.",
+    ],
+
     'cart' => [
         // Most pieces of one item a customer can order at once.
         'max_quantity' => 10,
