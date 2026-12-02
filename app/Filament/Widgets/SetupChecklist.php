@@ -3,6 +3,7 @@
 namespace App\Filament\Widgets;
 
 use App\Models\Category;
+use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
 use Filament\Widgets\Widget;
@@ -32,6 +33,7 @@ class SetupChecklist extends Widget
             ['label' => 'Set up staff roles', 'done' => Role::count() > 1, 'tag' => null],
             ['label' => 'Add categories', 'done' => Category::query()->exists(), 'tag' => null],
             ['label' => 'Add products with sizes & colours', 'done' => Product::query()->exists(), 'tag' => null],
+            ['label' => 'Get your first website order', 'done' => Order::query()->exists(), 'tag' => null],
             ['label' => 'Store details, logo & WhatsApp', 'done' => false, 'tag' => 'Soon'],
             ['label' => 'Delivery charges & payment methods', 'done' => false, 'tag' => 'Soon'],
             ['label' => 'Connect domain & go live', 'done' => false, 'tag' => 'Soon'],

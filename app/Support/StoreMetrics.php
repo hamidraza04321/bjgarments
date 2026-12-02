@@ -2,30 +2,39 @@
 
 namespace App\Support;
 
+use App\Enums\OrderStatus;
+use App\Models\Order;
 use App\Models\Product;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 
 /**
  * Numbers shown on the admin dashboard.
  *
- * Orders and customers do not exist yet, so those figures are a real zero
- * until their modules land (customers in Phase 3, orders in Phase 4).
+ * Shoppers check out as guests, so a "customer" is a unique phone number
+ * across all orders. Cancelled and returned orders do not count as sales.
  */
 class StoreMetrics
 {
+    /** Orders that count towards sales. */
+    protected function sales(): Builder
+    {
+        return Order::query()->whereNotIn('status', [OrderStatus::Cancelled, OrderStatus::Returned]);
+    }
+
     public function salesToday(): float
     {
-        return 0.0;
+        return (float) $this->sales()->whereDate('created_at', Carbon::today())->sum('total');
     }
 
     public function ordersToday(): int
     {
-        return 0;
+        return Order::query()->whereDate('created_at', Carbon::today())->count();
     }
 
     public function pendingOrders(): int
     {
-        return 0;
+        return Order::query()->where('status', OrderStatus::Pending)->count();
     }
 
     public function productsCount(): int
@@ -44,12 +53,18 @@ class StoreMetrics
 
     public function customersCount(): int
     {
-        return 0;
+        return Order::query()->distinct()->count('phone');
     }
 
+    /** Phone numbers whose first ever order was placed this month. */
     public function newCustomersThisMonth(): int
     {
-        return 0;
+        return Order::query()
+            ->selectRaw('phone, min(created_at) as first_order')
+            ->groupBy('phone')
+            ->havingRaw('min(created_at) >= ?', [Carbon::now()->startOfMonth()])
+            ->get()
+            ->count();
     }
 
     /**
@@ -59,10 +74,19 @@ class StoreMetrics
      */
     public function dailySales(int $days = 30): array
     {
+        $from = Carbon::today()->subDays($days - 1);
+
+        $totals = $this->sales()
+            ->where('created_at', '>=', $from)
+            ->selectRaw('date(created_at) as day, sum(total) as amount')
+            ->groupBy('day')
+            ->pluck('amount', 'day');
+
         $series = [];
 
         for ($i = $days - 1; $i >= 0; $i--) {
-            $series[Carbon::today()->subDays($i)->format('j M')] = 0.0;
+            $date = Carbon::today()->subDays($i);
+            $series[$date->format('j M')] = (float) ($totals[$date->toDateString()] ?? 0);
         }
 
         return $series;
@@ -70,6 +94,6 @@ class StoreMetrics
 
     public static function money(float $amount): string
     {
-        return 'Rs '.number_format($amount, 0);
+        return money($amount);
     }
 }

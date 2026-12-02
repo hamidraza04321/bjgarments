@@ -158,6 +158,11 @@ class Cart
         return $this->lines = $lines;
     }
 
+    public function quantityOf(string $key): int
+    {
+        return (int) ($this->raw()[$key]['qty'] ?? 0);
+    }
+
     public function count(): int
     {
         return (int) array_sum(array_column($this->raw(), 'qty'));

@@ -8,9 +8,18 @@ export default defineConfig({
         laravel({
             input: ['resources/css/app.css', 'resources/js/app.js'],
             refresh: true,
+            // Fonts are downloaded once at build time and served from this site.
             fonts: [
-                bunny('Instrument Sans', {
-                    weights: [400, 500, 600],
+                bunny('Poppins', {
+                    alias: 'poppins',
+                    weights: [400, 500, 600, 700],
+                    preload: [{ weight: 400 }, { weight: 600 }],
+                }),
+                bunny('Playfair Display', {
+                    alias: 'playfair',
+                    weights: [500, 600, 700],
+                    styles: ['normal', 'italic'],
+                    preload: [{ weight: 600, style: 'normal' }],
                 }),
             ],
         }),

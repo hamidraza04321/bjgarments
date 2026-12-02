@@ -38,7 +38,7 @@ class DashboardTest extends TestCase
 
         Livewire::test(SalesChart::class)->assertSee('Sales overview');
 
-        Livewire::test(SetupChecklist::class)->assertSee('2 of 7 steps done');
+        Livewire::test(SetupChecklist::class)->assertSee('2 of 8 steps done');
     }
 
     public function test_manager_gets_no_staff_shortcuts_or_setup_checklist(): void

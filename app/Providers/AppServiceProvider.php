@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Support\Cart\Cart;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -11,7 +12,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // One cart per request, so its lines are only loaded once.
+        $this->app->scoped(Cart::class, fn ($app) => new Cart($app['session.store']));
     }
 
     /**

@@ -1,9 +1,156 @@
 @import 'tailwindcss';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/livewire/src/Features/SupportPagination/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
+/* ------------------------------------------------------------------
+ | Storefront theme
+ | Change these few values to re-brand the whole website.
+ * ------------------------------------------------------------------ */
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-ink: #17131c;
+    --color-ink-soft: #4a4453;
+    --color-cream: #fbf8f4;
+    --color-sand: #f3ece3;
+    --color-line: #e9e1d6;
+    --color-brand: #be123c;
+    --color-brand-dark: #9f1239;
+    --color-brand-soft: #fff1f2;
+    --color-gold: #b08447;
+    --color-whatsapp: #25d366;
+
+    --radius-card: 1.1rem;
+    --shadow-soft: 0 1px 2px rgb(23 19 28 / 0.04), 0 8px 24px -12px rgb(23 19 28 / 0.18);
+    --shadow-lift: 0 2px 4px rgb(23 19 28 / 0.05), 0 22px 40px -18px rgb(23 19 28 / 0.35);
+
+    --animate-fade-up: fade-up 0.5s ease-out both;
+
+    @keyframes fade-up {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: none; }
+    }
+}
+
+@theme inline {
+    --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+    --font-display: var(--font-playfair), Georgia, 'Times New Roman', serif;
+}
+
+@layer base {
+    html {
+        -webkit-tap-highlight-color: transparent;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-cream font-sans text-ink antialiased;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    ::selection {
+        @apply bg-brand text-white;
+    }
+}
+
+@layer components {
+    .container-x {
+        @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    }
+
+    .eyebrow {
+        @apply text-[11px] font-semibold tracking-[0.22em] text-brand uppercase;
+    }
+
+    .heading-display {
+        @apply font-display font-semibold tracking-tight text-ink;
+    }
+
+    /* Buttons */
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold
+            transition duration-200 select-none focus-visible:outline-2 focus-visible:outline-offset-2
+            focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    .btn-primary {
+        @apply bg-ink text-white hover:bg-brand active:scale-[0.98];
+    }
+
+    .btn-brand {
+        @apply bg-brand text-white shadow-[0_10px_24px_-12px_rgb(190_18_60/0.8)] hover:bg-brand-dark active:scale-[0.98];
+    }
+
+    .btn-outline {
+        @apply border border-ink/15 bg-white text-ink hover:border-ink active:scale-[0.98];
+    }
+
+    .btn-whatsapp {
+        @apply bg-whatsapp text-white hover:brightness-95 active:scale-[0.98];
+    }
+
+    .btn-ghost {
+        @apply text-ink hover:text-brand;
+    }
+
+    .icon-btn {
+        @apply relative inline-flex size-10 items-center justify-center rounded-full text-ink transition
+            hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-brand;
+    }
+
+    /* Forms */
+    .field-label {
+        @apply mb-1.5 block text-sm font-medium text-ink;
+    }
+
+    .field {
+        @apply block w-full rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink
+            placeholder:text-ink-soft/60 transition outline-none
+            focus:border-ink focus:ring-4 focus:ring-ink/5;
+    }
+
+    .field-error {
+        @apply mt-1.5 text-xs font-medium text-brand;
+    }
+
+    /* Cards and surfaces */
+    .card {
+        @apply rounded-[var(--radius-card)] border border-line/70 bg-white shadow-soft;
+    }
+
+    .chip {
+        @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3.5 py-1.5 text-xs
+            font-medium text-ink transition hover:border-ink;
+    }
+
+    .chip-active {
+        @apply border-ink bg-ink text-white hover:border-ink;
+    }
+
+    .badge {
+        @apply inline-flex items-center rounded-full px-2.5 py-1 text-[10px] font-bold tracking-wider uppercase;
+    }
+
+    /* Rich text from the admin editor */
+    .prose-store {
+        @apply text-[15px] leading-7 text-ink-soft;
+    }
+
+    .prose-store p { @apply mb-3; }
+    .prose-store ul { @apply mb-3 list-disc pl-5; }
+    .prose-store ol { @apply mb-3 list-decimal pl-5; }
+    .prose-store strong { @apply font-semibold text-ink; }
+    .prose-store h2, .prose-store h3 { @apply mt-4 mb-2 font-semibold text-ink; }
+    .prose-store a { @apply text-brand underline; }
+
+    .no-scrollbar {
+        scrollbar-width: none;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
 }
