@@ -1,0 +1,751 @@
+/*
+ * Admin theme for the Filament panel.
+ * Plain CSS loaded after Filament's own styles, so it needs no Node build.
+ * Colours come from Filament's --primary-* / --gray-* variables where possible.
+ */
+
+:root {
+    --bj-side: #0f172a;
+    --bj-side-2: #131d35;
+    --bj-side-line: rgba(255, 255, 255, 0.06);
+    --bj-side-text: #cbd5e1;
+    --bj-side-icon: #7c8aa5;
+    --bj-side-muted: #5f6f8c;
+    --bj-side-hover: rgba(255, 255, 255, 0.06);
+    --bj-page: #f3f5f9;
+    --bj-card: #ffffff;
+    --bj-card-line: rgba(15, 23, 42, 0.06);
+    --bj-card-shadow: 0 0 0 1px var(--bj-card-line), 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px -12px rgba(16, 24, 40, 0.12);
+    --bj-radius: 16px;
+    --bj-radius-sm: 10px;
+}
+
+.dark {
+    --bj-side: #0b1120;
+    --bj-side-2: #0e1528;
+    --bj-page: #080d19;
+    --bj-card: #0f172a;
+    --bj-card-line: rgba(255, 255, 255, 0.07);
+    --bj-card-shadow: 0 0 0 1px var(--bj-card-line), 0 10px 30px -16px rgba(0, 0, 0, 0.7);
+}
+
+/* ---------- Page ---------- */
+
+.fi-body {
+    background-color: var(--bj-page);
+}
+
+.fi-header-heading {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+/* ---------- Brand logo ---------- */
+
+.fi-logo {
+    height: auto !important;
+}
+
+.bj-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    white-space: nowrap;
+}
+
+.bj-brand-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 2.35rem;
+    height: 2.35rem;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: linear-gradient(135deg, var(--primary-500), var(--primary-700));
+    box-shadow: 0 8px 18px -8px var(--primary-600), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.bj-brand-mark-lg {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 14px;
+    font-size: 1.05rem;
+}
+
+.bj-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+}
+
+.bj-brand-name {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--gray-900);
+}
+
+.bj-brand-tag {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray-500);
+}
+
+.dark .bj-brand-name {
+    color: #fff;
+}
+
+/* ---------- Sidebar ---------- */
+
+.fi-body .fi-sidebar {
+    background: linear-gradient(180deg, var(--bj-side) 0%, var(--bj-side-2) 100%);
+}
+
+.fi-body .fi-sidebar .fi-sidebar-header {
+    background: transparent;
+    box-shadow: none;
+    border-bottom: 1px solid var(--bj-side-line);
+}
+
+.fi-sidebar .bj-brand-name {
+    color: #fff;
+}
+
+.fi-sidebar .bj-brand-tag {
+    color: var(--bj-side-muted);
+}
+
+.fi-sidebar .fi-sidebar-nav {
+    padding: 1.25rem 0.9rem 1.5rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+}
+
+.fi-sidebar .fi-sidebar-group-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bj-side-muted);
+}
+
+.fi-sidebar .fi-sidebar-group-btn .fi-icon,
+.fi-sidebar .fi-sidebar-group-collapse-btn {
+    color: var(--bj-side-muted);
+}
+
+.fi-sidebar .fi-sidebar-item-btn {
+    border-radius: var(--bj-radius-sm);
+    padding: 0.6rem 0.75rem;
+}
+
+.fi-sidebar .fi-sidebar-item-btn > .fi-icon {
+    color: var(--bj-side-icon);
+}
+
+.fi-sidebar .fi-sidebar-item-btn > .fi-sidebar-item-label {
+    color: var(--bj-side-text);
+    font-weight: 500;
+}
+
+.fi-sidebar .fi-sidebar-item-btn:hover,
+.fi-sidebar .fi-sidebar-item-btn:focus-visible {
+    background-color: var(--bj-side-hover);
+}
+
+.fi-sidebar .fi-sidebar-item-btn:hover > .fi-sidebar-item-label,
+.fi-sidebar .fi-sidebar-item-btn:hover > .fi-icon {
+    color: #fff;
+}
+
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    background: linear-gradient(135deg, var(--primary-600), var(--primary-500));
+    box-shadow: 0 10px 22px -10px var(--primary-600);
+}
+
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-icon,
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label {
+    color: #fff;
+}
+
+.fi-sidebar .fi-sidebar-item-grouped-border-part {
+    background-color: var(--bj-side-muted);
+}
+
+/* ---------- Topbar ---------- */
+
+.fi-body .fi-topbar {
+    background-color: var(--bj-card);
+    box-shadow: 0 1px 0 var(--bj-card-line);
+}
+
+/* On desktop the logo area of the topbar continues the dark sidebar. */
+@media (min-width: 64rem) {
+    .fi-body:not(.fi-body-has-top-navigation) .fi-topbar {
+        background:
+            linear-gradient(90deg, var(--bj-side) 0, var(--bj-side) var(--sidebar-width), transparent var(--sidebar-width)),
+            var(--bj-card);
+    }
+
+    .fi-body:not(.fi-body-has-top-navigation) .fi-topbar-start {
+        width: calc(var(--sidebar-width) - 1rem);
+    }
+
+    .fi-body:not(.fi-body-has-top-navigation) .fi-topbar-start .bj-brand-name {
+        color: #fff;
+    }
+
+    .fi-body:not(.fi-body-has-top-navigation) .fi-topbar-start .bj-brand-tag {
+        color: var(--bj-side-muted);
+    }
+
+    .fi-body:not(.fi-body-has-top-navigation) .fi-topbar-start .fi-icon-btn {
+        color: var(--bj-side-icon);
+    }
+
+    .fi-body:not(.fi-body-has-top-navigation) .fi-topbar-start .fi-icon-btn:hover {
+        color: #fff;
+        background-color: var(--bj-side-hover);
+    }
+
+    /* Collapsed sidebar: shrink the dark area and hide the logo. */
+    .fi-body:has(.fi-sidebar:not(.fi-sidebar-open)) .fi-topbar {
+        background:
+            linear-gradient(90deg, var(--bj-side) 0, var(--bj-side) var(--sidebar-collapsed-width), transparent var(--sidebar-collapsed-width)),
+            var(--bj-card);
+    }
+
+    .fi-body:has(.fi-sidebar:not(.fi-sidebar-open)) .fi-topbar-start {
+        width: calc(var(--sidebar-collapsed-width) - 1rem);
+    }
+
+    .fi-body:has(.fi-sidebar:not(.fi-sidebar-open)) .fi-topbar-start .fi-logo {
+        display: none;
+    }
+}
+
+/* ---------- Cards, tables, widgets ---------- */
+
+.fi-section:not(.fi-section-not-contained):not(.fi-aside),
+.fi-section:not(.fi-section-not-contained).fi-aside > .fi-section-content-ctn,
+.fi-ta-ctn,
+.fi-wi-stats-overview-stat {
+    border-radius: var(--bj-radius);
+    background-color: var(--bj-card);
+    box-shadow: var(--bj-card-shadow);
+}
+
+.fi-section-header-heading {
+    font-weight: 600;
+}
+
+.fi-ta-header-cell {
+    background-color: color-mix(in oklab, var(--gray-50) 70%, transparent);
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--gray-500);
+}
+
+.dark .fi-ta-header-cell {
+    background-color: rgba(255, 255, 255, 0.025);
+    color: var(--gray-400);
+}
+
+.fi-ta-row {
+    transition: background-color 0.15s ease;
+}
+
+.fi-ta-row:hover {
+    background-color: color-mix(in oklab, var(--primary-50) 45%, transparent);
+}
+
+.dark .fi-ta-row:hover {
+    background-color: rgba(255, 255, 255, 0.025);
+}
+
+.fi-wi-stats-overview-stat-label {
+    font-weight: 500;
+}
+
+.fi-wi-stats-overview-stat-value {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+/* ---------- Catalog ---------- */
+
+.bj-thumb {
+    border-radius: 10px !important;
+    object-fit: cover;
+    box-shadow: 0 0 0 1px var(--bj-card-line);
+}
+
+.bj-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.bj-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.bj-chip-green {
+    background: #ecfdf5;
+    color: #047857;
+}
+
+.bj-chip-red {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.bj-chip-rose {
+    background: var(--primary-50);
+    color: var(--primary-700);
+}
+
+.bj-chip-gray {
+    background: var(--gray-100);
+    color: var(--gray-600);
+}
+
+.dark .bj-chip-green {
+    background: rgba(16, 185, 129, 0.14);
+    color: #6ee7b7;
+}
+
+.dark .bj-chip-red {
+    background: rgba(239, 68, 68, 0.14);
+    color: #fca5a5;
+}
+
+.dark .bj-chip-rose {
+    background: color-mix(in oklab, var(--primary-500) 18%, transparent);
+    color: var(--primary-300);
+}
+
+.dark .bj-chip-gray {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--gray-300);
+}
+
+.bj-price-hint {
+    font-size: 0.82rem;
+    color: var(--gray-500);
+}
+
+/* ---------- Controls ---------- */
+
+.fi-btn {
+    border-radius: var(--bj-radius-sm);
+}
+
+.fi-btn.fi-color-primary:not(.fi-outlined) {
+    box-shadow: 0 8px 18px -10px var(--primary-600);
+}
+
+.fi-input-wrp {
+    border-radius: var(--bj-radius-sm);
+}
+
+.fi-dropdown-panel,
+.fi-modal-window {
+    border-radius: var(--bj-radius);
+}
+
+.fi-badge {
+    border-radius: 999px;
+}
+
+/* ---------- Login & other auth pages ---------- */
+
+.bj-auth-aside {
+    display: none;
+}
+
+.fi-simple-layout {
+    background-color: var(--bj-page);
+}
+
+.fi-simple-main {
+    border-radius: 20px;
+    box-shadow: var(--bj-card-shadow);
+}
+
+@media (min-width: 64rem) {
+    .fi-simple-layout {
+        padding-inline-start: 46%;
+    }
+
+    .bj-auth-aside {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: 46%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 3rem 3.5rem;
+        overflow: hidden;
+        color: #fff;
+        background: linear-gradient(160deg, #0f172a 0%, #131d35 55%, #1e1430 100%);
+    }
+
+    /* The aside already shows the brand, so the form keeps only its heading. */
+    .fi-simple-layout .fi-simple-header .fi-logo {
+        display: none;
+    }
+}
+
+.bj-auth-glow {
+    position: absolute;
+    border-radius: 999px;
+    filter: blur(80px);
+    pointer-events: none;
+}
+
+.bj-auth-glow-1 {
+    width: 26rem;
+    height: 26rem;
+    top: -8rem;
+    right: -8rem;
+    background: color-mix(in oklab, var(--primary-600) 55%, transparent);
+}
+
+.bj-auth-glow-2 {
+    width: 22rem;
+    height: 22rem;
+    bottom: -9rem;
+    left: -6rem;
+    background: rgba(99, 102, 241, 0.35);
+}
+
+.bj-auth-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse at 30% 40%, #000 20%, transparent 75%);
+    pointer-events: none;
+}
+
+.bj-auth-top,
+.bj-auth-body,
+.bj-auth-foot {
+    position: relative;
+}
+
+.bj-auth-top {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.bj-auth-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.bj-auth-eyebrow {
+    display: inline-block;
+    margin-bottom: 1.1rem;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #fda4af;
+}
+
+.bj-auth-title {
+    font-size: clamp(2rem, 3vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+}
+
+.bj-auth-sub {
+    max-width: 28rem;
+    margin-top: 1rem;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #a5b1c7;
+}
+
+.bj-auth-points {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2.25rem;
+    max-width: 26rem;
+}
+
+.bj-auth-points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(6px);
+    font-size: 0.85rem;
+    color: #a5b1c7;
+}
+
+.bj-auth-points strong {
+    display: block;
+    margin-bottom: 0.1rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.bj-auth-point-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: color-mix(in oklab, var(--primary-500) 22%, transparent);
+    color: #fda4af;
+}
+
+.bj-auth-point-icon svg {
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+.bj-auth-foot {
+    font-size: 0.8rem;
+    color: #6b7a96;
+}
+
+/* ---------- Dashboard: welcome banner ---------- */
+
+.bj-welcome {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.75rem 2rem;
+    overflow: hidden;
+    border-radius: var(--bj-radius);
+    color: #fff;
+    background:
+        radial-gradient(circle at 100% 0%, color-mix(in oklab, var(--primary-500) 55%, transparent) 0, transparent 45%),
+        radial-gradient(circle at 0% 100%, rgba(99, 102, 241, 0.35) 0, transparent 40%),
+        linear-gradient(135deg, #0f172a 0%, #1b2440 100%);
+    box-shadow: 0 18px 40px -24px rgba(15, 23, 42, 0.8);
+}
+
+.bj-welcome-date {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #fda4af;
+}
+
+.bj-welcome-title {
+    margin-top: 0.35rem;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.bj-welcome-sub {
+    margin-top: 0.35rem;
+    font-size: 0.92rem;
+    color: #a5b1c7;
+}
+
+.bj-welcome-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.bj-welcome-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--bj-radius-sm);
+    background: rgba(255, 255, 255, 0.07);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #fff;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.bj-welcome-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+    transform: translateY(-1px);
+}
+
+.bj-welcome-btn.is-primary {
+    border-color: transparent;
+    background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+    box-shadow: 0 10px 22px -12px var(--primary-500);
+}
+
+.bj-welcome-btn .fi-icon {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+/* ---------- Dashboard: setup checklist ---------- */
+
+.bj-card {
+    height: 100%;
+    padding: 1.5rem;
+    border-radius: var(--bj-radius);
+    background-color: var(--bj-card);
+    box-shadow: var(--bj-card-shadow);
+}
+
+.bj-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.bj-card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gray-950);
+}
+
+.dark .bj-card-title {
+    color: #fff;
+}
+
+.bj-card-sub {
+    margin-top: 0.15rem;
+    font-size: 0.82rem;
+    color: var(--gray-500);
+}
+
+.bj-progress-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--primary-600);
+    white-space: nowrap;
+}
+
+.bj-progress {
+    height: 0.5rem;
+    margin-top: 1rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background-color: var(--gray-100);
+}
+
+.dark .bj-progress {
+    background-color: rgba(255, 255, 255, 0.07);
+}
+
+.bj-progress-bar {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--primary-500), var(--primary-600));
+}
+
+.bj-steps {
+    display: grid;
+    gap: 0.35rem;
+    margin-top: 1.1rem;
+}
+
+.bj-step {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.55rem 0.6rem;
+    border-radius: var(--bj-radius-sm);
+    font-size: 0.88rem;
+    color: var(--gray-700);
+}
+
+.dark .bj-step {
+    color: var(--gray-300);
+}
+
+.bj-step:hover {
+    background-color: color-mix(in oklab, var(--gray-100) 60%, transparent);
+}
+
+.dark .bj-step:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.bj-step-dot {
+    display: inline-grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    flex-shrink: 0;
+    border: 1.5px dashed var(--gray-300);
+    border-radius: 999px;
+    color: transparent;
+}
+
+.dark .bj-step-dot {
+    border-color: var(--gray-600);
+}
+
+.bj-step.is-done .bj-step-dot {
+    border: 0;
+    background-color: #10b981;
+    color: #fff;
+}
+
+.bj-step.is-done .bj-step-text {
+    color: var(--gray-400);
+    text-decoration: line-through;
+}
+
+.bj-step-dot svg {
+    width: 0.85rem;
+    height: 0.85rem;
+}
+
+.bj-step-text {
+    flex: 1;
+}
+
+.bj-step-tag {
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background-color: var(--gray-100);
+    font-size: 0.68rem;
+    font-weight: 500;
+    color: var(--gray-500);
+}
+
+.dark .bj-step-tag {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: var(--gray-400);
+}
