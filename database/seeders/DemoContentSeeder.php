@@ -25,7 +25,7 @@ class DemoContentSeeder extends Seeder
                 'subtitle' => 'Hand-finished kurtas, lawn suits and dupattas for the whole family. Pay cash when it arrives.',
                 'button_text' => 'Shop the collection',
                 'link' => $collection ? '/collection/'.$collection->slug : '/shop',
-                'image' => $this->picture('banners/demo-1.jpg', [44, 22, 35], [138, 28, 64]),
+                'image' => $this->photo('banner-boutique.jpg') ?? $this->picture('banners/demo-1.jpg', [44, 22, 35], [138, 28, 64]),
                 'text_position' => 'left',
                 'sort_order' => 1,
             ]);
@@ -36,7 +36,7 @@ class DemoContentSeeder extends Seeder
                 'subtitle' => 'Soft cotton basics for home and office.',
                 'button_text' => 'Browse everything',
                 'link' => '/shop',
-                'image' => $this->picture('banners/demo-2.jpg', [243, 236, 227], [214, 196, 170]),
+                'image' => $this->photo('banner-racks.jpg') ?? $this->picture('banners/demo-2.jpg', [243, 236, 227], [214, 196, 170]),
                 'text_position' => 'center',
                 'dark_text' => true,
                 'sort_order' => 2,
@@ -50,6 +50,21 @@ class DemoContentSeeder extends Seeder
             'max_discount' => 1000,
             'first_order_only' => true,
         ]);
+    }
+
+    /** Copies a free Pexels photo from database/demo-photos, or null when it is missing. */
+    private function photo(string $file): ?string
+    {
+        $source = database_path('demo-photos/'.$file);
+
+        if (! is_file($source)) {
+            return null;
+        }
+
+        $path = 'banners/demo-'.$file;
+        Storage::disk('public')->put($path, (string) file_get_contents($source));
+
+        return $path;
     }
 
     /**

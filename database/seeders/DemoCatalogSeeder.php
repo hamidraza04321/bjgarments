@@ -43,6 +43,24 @@ class DemoCatalogSeeder extends Seeder
         ['Kids Cotton Kurta Pajama', 'Kids', 2290, 2790, 1300, null, [], [], '#bae6fd', ['eid'], 0],
     ];
 
+    /**
+     * Free Pexels photos (pexels.com/license) in database/demo-photos, by product index.
+     *
+     * @var array<int, list<string>>
+     */
+    private const PHOTOS = [
+        0 => ['kurta-black.jpg', 'kurta-black-2.jpg'],
+        1 => ['shalwar-kameez-blue.jpg'],
+        2 => ['kurta-maroon.jpg'],
+        3 => ['tshirt-black.jpg'],
+        4 => ['tshirt-white.jpg'],
+        5 => ['lawn-suit-blue.jpg'],
+        6 => ['kurti-chikankari.jpg'],
+        7 => ['kurti-green.jpg'],
+        8 => ['dupatta-pink.jpg'],
+        9 => ['kids-kurta.jpg'],
+    ];
+
     public function run(): void
     {
         if (Product::query()->exists()) {
@@ -82,7 +100,7 @@ class DemoCatalogSeeder extends Seeder
                 'short_description' => 'Comfortable everyday wear in soft, breathable fabric.',
                 'description' => '<p>Made from quality fabric with neat stitching and a comfortable fit.</p>'
                     .'<ul><li>Machine washable</li><li>Colour may vary slightly from the photo</li></ul>',
-                'images' => [$this->demoImage($name, $tint, $i)],
+                'images' => $this->photos($i) ?: [$this->demoImage($name, $tint, $i)],
                 'price' => $price,
                 'compare_at_price' => $old,
                 'cost_price' => $cost,
@@ -138,6 +156,30 @@ class DemoCatalogSeeder extends Seeder
         }
 
         return $ids;
+    }
+
+    /**
+     * Copies the product's demo photos into public storage.
+     *
+     * @return list<string> stored paths, empty when the photos are missing
+     */
+    private function photos(int $index): array
+    {
+        $paths = [];
+
+        foreach (self::PHOTOS[$index] ?? [] as $file) {
+            $source = database_path('demo-photos/'.$file);
+
+            if (! is_file($source)) {
+                return [];
+            }
+
+            $path = 'products/demo-'.$file;
+            Storage::disk('public')->put($path, (string) file_get_contents($source));
+            $paths[] = $path;
+        }
+
+        return $paths;
     }
 
     /** Draws a simple garment picture so demo products are not blank. */
