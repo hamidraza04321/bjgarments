@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Store\HomeController;
 use App\Http\Controllers\Store\OrderPlacedController;
+use App\Http\Controllers\Store\PageController;
 use App\Http\Controllers\Store\ProductController;
 use App\Livewire\Store\CartPage;
 use App\Livewire\Store\Checkout;
@@ -27,3 +28,4 @@ Route::livewire('/cart', CartPage::class)->name('cart');
 Route::livewire('/checkout', Checkout::class)->name('checkout');
 Route::get('/order/{order:order_number}', OrderPlacedController::class)->name('order.placed');
 Route::livewire('/track-order', TrackOrder::class)->name('track-order');
+Route::get('/pages/{page:slug}', PageController::class)->name('page');

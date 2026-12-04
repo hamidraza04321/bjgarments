@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Support\Cart\Cart;
+use App\Support\Settings;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -21,6 +22,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Shop details saved in the admin override the defaults in config/store.php.
+        Settings::apply();
     }
 }

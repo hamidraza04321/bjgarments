@@ -44,6 +44,12 @@
                     <span class="text-xs text-ink-soft/70 line-through">{{ money($product->compare_at_price) }}</span>
                 @endif
             </p>
+            @if ($product->rating_count > 0)
+                <p class="mt-1.5 flex items-center gap-1.5 text-xs text-ink-soft">
+                    <x-store.stars :rating="$product->rating_avg" size="size-3.5" />
+                    <span>({{ $product->rating_count }})</span>
+                </p>
+            @endif
         </div>
     </a>
 </article>

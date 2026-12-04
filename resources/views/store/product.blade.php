@@ -93,6 +93,13 @@
                     <a href="{{ route('category', $category) }}" class="eyebrow hover:text-brand-dark">{{ $category->name }}</a>
                 @endif
                 <h1 class="heading-display mt-3 text-3xl leading-tight sm:text-[2.6rem]">{{ $product->name }}</h1>
+                @if ($product->rating_count > 0)
+                    <a href="#reviews" class="mt-3 inline-flex items-center gap-2 text-sm text-ink-soft hover:text-ink">
+                        <x-store.stars :rating="$product->rating_avg" />
+                        <span class="font-semibold text-ink">{{ number_format($product->rating_avg, 1) }}</span>
+                        <span class="underline-offset-4 hover:underline">{{ $product->rating_count }} {{ str('review')->plural($product->rating_count) }}</span>
+                    </a>
+                @endif
 
                 <livewire:store.add-to-cart :product="$product" />
 
@@ -130,6 +137,10 @@
             </div>
         </div>
     </div>
+
+    @if (config('store.reviews.enabled') || $product->rating_count > 0)
+        <livewire:store.product-reviews :product="$product" />
+    @endif
 
     @if ($related->isNotEmpty())
         <section class="container-x mt-24">

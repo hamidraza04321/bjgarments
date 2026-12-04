@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             CatalogDefaultsSeeder::class,
             RolesAndAdminSeeder::class,
+            PagesSeeder::class,
         ]);
     }
 }

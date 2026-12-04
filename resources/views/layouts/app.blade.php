@@ -9,6 +9,8 @@
     $pageDescription = \Illuminate\Support\Str::limit(strip_tags($description ?: config('store.tagline')), 160);
     $menu = \App\Support\Storefront::menu();
     $freeOver = (int) config('store.shipping.free_over');
+    $brandColor = config('store.brand_color');
+    $announcement = config('store.announcement');
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -31,9 +33,13 @@
         <meta name="twitter:card" content="summary_large_image">
     @endif
 
-    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+    <link rel="icon" href="{{ store_favicon() }}">
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    {{-- Main colour from Settings, laid over the theme default --}}
+    @if ($brandColor && preg_match('/^#[0-9a-fA-F]{6}$/', $brandColor) && strtolower($brandColor) !== '#be123c')
+        <style>:root{--color-brand:{{ $brandColor }};--color-brand-dark:color-mix(in oklab,{{ $brandColor }} 82%,black);--color-brand-soft:color-mix(in oklab,{{ $brandColor }} 7%,white)}</style>
+    @endif
     {{ $head ?? '' }}
 </head>
 <body class="min-h-screen" x-data="{ menuOpen: false, searchOpen: false }" @keydown.escape.window="menuOpen = false; searchOpen = false">
@@ -42,10 +48,14 @@
     <div class="bg-ink text-[12px] text-white/85">
         <div class="container-x flex h-9 items-center justify-center gap-6 sm:justify-between">
             <p class="flex items-center gap-2">
-                <x-heroicon-o-truck class="size-4 text-gold" />
-                @if ($freeOver > 0)
+                @if ($announcement)
+                    <x-heroicon-o-sparkles class="size-4 text-gold" />
+                    {{ $announcement }}
+                @elseif ($freeOver > 0)
+                    <x-heroicon-o-truck class="size-4 text-gold" />
                     Free delivery on orders over <span class="font-semibold text-white">{{ money($freeOver) }}</span>
                 @else
+                    <x-heroicon-o-truck class="size-4 text-gold" />
                     Delivery all over Pakistan
                 @endif
             </p>
@@ -214,6 +224,9 @@
                     @if ($wa = whatsapp_link())
                         <li><a href="{{ $wa }}" target="_blank" rel="noopener" class="transition hover:text-white">Chat on WhatsApp</a></li>
                     @endif
+                    @foreach (\App\Models\Page::footer() as $footerPage)
+                        <li><a href="{{ route('page', $footerPage) }}" class="transition hover:text-white">{{ $footerPage->title }}</a></li>
+                    @endforeach
                 </ul>
             </div>
 

@@ -145,6 +145,13 @@
     .prose-store strong { @apply font-semibold text-ink; }
     .prose-store h2, .prose-store h3 { @apply mt-4 mb-2 font-semibold text-ink; }
     .prose-store a { @apply text-brand underline; }
+    .prose-store li { @apply mb-1.5; }
+    .prose-store blockquote { @apply my-5 border-l-2 border-brand bg-sand/60 px-5 py-3 italic; }
+
+    /* Long text pages (About, Returns…) */
+    .prose-page h2 { @apply mt-10 mb-3 font-display text-2xl text-ink first:mt-0; }
+    .prose-page h3 { @apply mt-7 mb-2 text-lg; }
+    .prose-page p, .prose-page ul, .prose-page ol { @apply mb-4; }
 
     .no-scrollbar {
         scrollbar-width: none;

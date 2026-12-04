@@ -33,6 +33,8 @@ class Checkout extends Component
 
     public string $payment = 'cod';
 
+    public string $couponCode = '';
+
     public function mount()
     {
         if (app(Cart::class)->isEmpty()) {
@@ -82,9 +84,48 @@ class Checkout extends Component
     /** Check each field as the customer leaves it. */
     public function updated(string $property): void
     {
-        if ($property !== 'payment') {
+        if (! in_array($property, ['payment', 'couponCode'], true)) {
             $this->validateOnly($property);
         }
+    }
+
+    public function applyCoupon(): void
+    {
+        $this->resetErrorBag('couponCode');
+        $code = trim($this->couponCode);
+
+        if ($code === '') {
+            $this->addError('couponCode', 'Enter your discount code.');
+
+            return;
+        }
+
+        // Stops people guessing codes.
+        $key = 'coupon:'.request()->ip();
+
+        if (RateLimiter::tooManyAttempts($key, 10)) {
+            $this->addError('couponCode', 'Too many tries. Please wait a few minutes.');
+
+            return;
+        }
+
+        RateLimiter::hit($key, 600);
+
+        try {
+            $coupon = app(Cart::class)->applyCoupon($code, Order::isValidPhone($this->phone) ? $this->phone : null);
+        } catch (OrderException $e) {
+            $this->addError('couponCode', $e->getMessage());
+
+            return;
+        }
+
+        $this->couponCode = '';
+        $this->dispatch('toast', message: $coupon->summary().' applied', type: 'success');
+    }
+
+    public function removeCoupon(): void
+    {
+        app(Cart::class)->removeCoupon();
     }
 
     public function placeOrder(PlaceOrder $placeOrder)

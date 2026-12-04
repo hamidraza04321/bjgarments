@@ -98,11 +98,17 @@
                     @endif
                     <dl class="mt-5 space-y-3 text-sm">
                         <div class="flex justify-between"><dt class="text-ink-soft">Subtotal ({{ $cart->count() }} {{ \Illuminate\Support\Str::plural('item', $cart->count()) }})</dt><dd class="font-medium">{{ money($cart->subtotal()) }}</dd></div>
+                        @if ($cart->discount() > 0)
+                            <div class="flex justify-between"><dt class="text-ink-soft">Discount ({{ $cart->couponCode() }})</dt><dd class="font-medium text-emerald-700">− {{ money($cart->discount()) }}</dd></div>
+                        @endif
                         <div class="flex justify-between"><dt class="text-ink-soft">Delivery</dt><dd class="font-medium">{{ $cart->shipping() > 0 ? money($cart->shipping()) : 'Free' }}</dd></div>
                         <div class="flex justify-between border-t border-line pt-4 text-base font-semibold"><dt>Total</dt><dd>{{ money($cart->total()) }}</dd></div>
                     </dl>
                     <a href="{{ route('checkout') }}" class="btn btn-brand mt-6 w-full py-3.5">Proceed to checkout <x-heroicon-o-arrow-right class="size-4" /></a>
                     <p class="mt-4 flex items-center justify-center gap-2 text-xs text-ink-soft"><x-heroicon-o-banknotes class="size-4" /> Pay with cash when your order arrives</p>
+                    @unless ($cart->couponCode())
+                        <p class="mt-2 flex items-center justify-center gap-2 text-xs text-ink-soft"><x-heroicon-o-ticket class="size-4" /> Have a discount code? Add it at checkout.</p>
+                    @endunless
                 </div>
             </aside>
         </div>

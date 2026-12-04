@@ -15,7 +15,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable([
     'customer_id', 'customer_name', 'phone', 'email', 'city', 'address', 'notes',
-    'subtotal', 'discount', 'shipping', 'total',
+    'subtotal', 'discount', 'coupon_id', 'coupon_code', 'shipping', 'total',
     'payment_method', 'payment_status', 'status', 'source', 'created_by',
     'courier', 'tracking_number', 'admin_notes',
     'confirmed_at', 'shipped_at', 'delivered_at', 'cancelled_at', 'returned_at', 'ip_address',
@@ -67,6 +67,11 @@ class Order extends Model
     public function items(): HasMany
     {
         return $this->hasMany(OrderItem::class);
+    }
+
+    public function coupon(): BelongsTo
+    {
+        return $this->belongsTo(Coupon::class);
     }
 
     public function customer(): BelongsTo

@@ -131,8 +131,52 @@
                         @endforeach
                     </ul>
                 </div>
+                {{-- Discount code --}}
+                <div class="border-b border-line px-6 py-5">
+                    @if ($cart->couponCode())
+                        @php $problem = $cart->couponProblem(); @endphp
+                        <div @class([
+                            'flex items-center justify-between gap-3 rounded-xl border border-dashed px-4 py-3',
+                            'border-emerald-300 bg-emerald-50' => ! $problem,
+                            'border-brand/40 bg-brand-soft' => $problem,
+                        ])>
+                            <div class="min-w-0">
+                                <p @class(['flex items-center gap-2 text-sm font-semibold tracking-wide', 'text-emerald-800' => ! $problem, 'text-brand' => $problem])>
+                                    <x-heroicon-o-ticket class="size-4 shrink-0" /> {{ $cart->couponCode() }}
+                                </p>
+                                <p @class(['mt-0.5 text-xs', 'text-emerald-700' => ! $problem, 'text-brand' => $problem])>
+                                    {{ $problem ?: $cart->coupon()->summary().' applied' }}
+                                </p>
+                            </div>
+                            <button type="button" wire:click="removeCoupon" class="shrink-0 text-xs font-semibold text-ink-soft underline-offset-4 hover:text-brand hover:underline">Remove</button>
+                        </div>
+                    @else
+                        <div x-data="{ open: @js($errors->has('couponCode')) }">
+                            <button type="button" x-show="! open" @click="open = true; $nextTick(() => $refs.code.focus())"
+                                    class="flex items-center gap-2 text-sm font-medium text-ink-soft transition hover:text-ink">
+                                <x-heroicon-o-ticket class="size-4" /> Have a discount code?
+                            </button>
+                            <div x-show="open" x-cloak>
+                                <label for="coupon" class="text-xs font-semibold tracking-wider text-ink-soft uppercase">Discount code</label>
+                                <div class="mt-2 flex gap-2">
+                                    <input x-ref="code" id="coupon" type="text" wire:model="couponCode" wire:keydown.enter.prevent="applyCoupon"
+                                           class="field min-w-0 flex-1 uppercase placeholder:normal-case" placeholder="Enter code" autocomplete="off" maxlength="40">
+                                    <button type="button" wire:click="applyCoupon" wire:loading.attr="disabled" wire:target="applyCoupon" class="btn btn-primary shrink-0 px-5">
+                                        Apply
+                                    </button>
+                                </div>
+                            </div>
+                            @error('couponCode')
+                                <p class="mt-2 text-xs font-medium text-brand">{{ $message }}</p>
+                            @enderror
+                        </div>
+                    @endif
+                </div>
                 <dl class="space-y-3 p-6 text-sm">
                     <div class="flex justify-between"><dt class="text-ink-soft">Subtotal</dt><dd class="font-medium">{{ money($cart->subtotal()) }}</dd></div>
+                    @if ($cart->discount() > 0)
+                        <div class="flex justify-between"><dt class="text-ink-soft">Discount ({{ $cart->couponCode() }})</dt><dd class="font-medium text-emerald-700">− {{ money($cart->discount()) }}</dd></div>
+                    @endif
                     <div class="flex justify-between"><dt class="text-ink-soft">Delivery</dt><dd class="font-medium">{{ $cart->shipping() > 0 ? money($cart->shipping()) : 'Free' }}</dd></div>
                     <div class="flex items-baseline justify-between border-t border-line pt-4"><dt class="font-semibold">Total to pay on delivery</dt><dd class="text-xl font-semibold">{{ money($cart->total()) }}</dd></div>
                 </dl>

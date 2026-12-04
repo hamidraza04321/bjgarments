@@ -10,7 +10,6 @@ use Filament\Actions\EditAction;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
-use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\TernaryFilter;
@@ -45,12 +44,14 @@ class CustomersTable
                     ->since()
                     ->sortable()
                     ->placeholder('Never'),
-                IconColumn::make('is_blocked')
-                    ->label('Blocked')
-                    ->icon(fn (bool $state) => $state ? Heroicon::OutlinedNoSymbol : null)
+                TextColumn::make('blocked')
+                    ->label('Status')
+                    ->state(fn (Customer $record): ?string => $record->is_blocked ? 'Blocked' : null)
+                    ->badge()
                     ->color('danger')
-                    ->alignCenter()
-                    ->tooltip(fn (Customer $record): ?string => $record->blocked_reason),
+                    ->icon(Heroicon::OutlinedNoSymbol)
+                    ->tooltip(fn (Customer $record): ?string => $record->blocked_reason)
+                    ->placeholder('–'),
             ])
             ->filters([
                 TernaryFilter::make('is_blocked')->label('Blocked'),

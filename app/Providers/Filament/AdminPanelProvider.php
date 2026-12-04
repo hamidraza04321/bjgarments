@@ -38,7 +38,7 @@ class AdminPanelProvider extends PanelProvider
             ->brandName(fn (): string => Brand::name())
             ->brandLogo(fn () => view('filament.brand-logo'))
             ->brandLogoHeight('2.5rem')
-            ->favicon(asset('favicon.svg'))
+            ->favicon(fn (): string => store_favicon())
             ->font('Poppins')
             ->colors([
                 'primary' => Color::Rose,
@@ -55,6 +55,7 @@ class AdminPanelProvider extends PanelProvider
             ->navigationGroups([
                 'Catalog',
                 'Sales',
+                'Website',
                 'Users & Roles',
                 'Settings',
             ])

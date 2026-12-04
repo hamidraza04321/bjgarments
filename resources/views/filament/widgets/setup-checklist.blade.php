@@ -19,7 +19,9 @@
                         <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.58l7.3-7.3a1 1 0 0 1 1.4 0Z" clip-rule="evenodd"/></svg>
                     </span>
                     <span class="bj-step-text">{{ $step['label'] }}</span>
-                    @if (! $step['done'] && $step['tag'])
+                    @if (! $step['done'] && ($step['url'] ?? null) && \App\Filament\Pages\StoreSettings::canAccess())
+                        <a href="{{ $step['url'] }}" class="bj-step-tag bj-step-link">Set up</a>
+                    @elseif (! $step['done'] && $step['tag'])
                         <span class="bj-step-tag">{{ $step['tag'] }}</span>
                     @endif
                 </li>

@@ -1214,3 +1214,19 @@ a.bj-oi-name:hover {
 .dark .bj-sum-total {
     color: #fff;
 }
+
+/* ---------- Store settings page ---------- */
+.bj-settings { display: grid; gap: 1.5rem; }
+.bj-settings-bar {
+    position: sticky; bottom: 1rem; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    padding: .875rem 1rem .875rem 1.25rem;
+    border: 1px solid rgb(226 232 240); border-radius: 1rem;
+    background: rgb(255 255 255 / .92); backdrop-filter: blur(10px);
+    box-shadow: 0 18px 40px -24px rgb(15 23 42 / .45);
+}
+.bj-settings-bar p { font-size: .8125rem; color: rgb(100 116 139); }
+.dark .bj-settings-bar { background: rgb(15 23 42 / .92); border-color: rgb(255 255 255 / .08); }
+.bj-step-link { text-decoration: none; transition: background-color .15s, color .15s; }
+.bj-step-link:hover { background: rgb(225 29 72); color: #fff; }
+@media (max-width: 640px) { .bj-settings-bar p { display: none; } }

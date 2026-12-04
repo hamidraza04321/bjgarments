@@ -28,6 +28,7 @@ class RolesAndAdminSeeder extends Seeder
         'manager' => [
             'Product', 'Category', 'Collection', 'Size', 'Color',
             'Order', 'Customer', 'Coupon', 'Banner', 'Review', 'Page',
+            'StoreSettings',
         ],
         // Handles incoming orders only.
         'order_staff' => ['Order', 'Customer'],

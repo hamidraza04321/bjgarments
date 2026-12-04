@@ -2,10 +2,12 @@
 
 namespace App\Filament\Widgets;
 
+use App\Filament\Pages\StoreSettings;
 use App\Models\Category;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
+use App\Support\Settings;
 use Filament\Widgets\Widget;
 use Spatie\Permission\Models\Role;
 
@@ -34,8 +36,8 @@ class SetupChecklist extends Widget
             ['label' => 'Add categories', 'done' => Category::query()->exists(), 'tag' => null],
             ['label' => 'Add products with sizes & colours', 'done' => Product::query()->exists(), 'tag' => null],
             ['label' => 'Get your first website order', 'done' => Order::query()->exists(), 'tag' => null],
-            ['label' => 'Store details, logo & WhatsApp', 'done' => false, 'tag' => 'Soon'],
-            ['label' => 'Delivery charges & payment methods', 'done' => false, 'tag' => 'Soon'],
+            ['label' => 'Store details, logo & WhatsApp', 'done' => Settings::has('store.contact.whatsapp'), 'tag' => null, 'url' => StoreSettings::getUrl()],
+            ['label' => 'Delivery charges', 'done' => Settings::has('store.shipping.flat_rate'), 'tag' => null, 'url' => StoreSettings::getUrl()],
             ['label' => 'Connect domain & go live', 'done' => false, 'tag' => 'Soon'],
         ];
 

@@ -27,7 +27,7 @@
     <dl class="space-y-2.5 border-t border-line px-6 py-5 text-sm">
         <div class="flex justify-between"><dt class="text-ink-soft">Subtotal</dt><dd>{{ money($order->subtotal) }}</dd></div>
         @if ((float) $order->discount > 0)
-            <div class="flex justify-between"><dt class="text-ink-soft">Discount</dt><dd class="text-emerald-700">− {{ money($order->discount) }}</dd></div>
+            <div class="flex justify-between"><dt class="text-ink-soft">Discount{{ $order->coupon_code ? ' ('.$order->coupon_code.')' : '' }}</dt><dd class="text-emerald-700">− {{ money($order->discount) }}</dd></div>
         @endif
         <div class="flex justify-between"><dt class="text-ink-soft">Delivery</dt><dd>{{ (float) $order->shipping > 0 ? money($order->shipping) : 'Free' }}</dd></div>
         <div class="flex justify-between border-t border-line pt-3 text-base font-semibold"><dt>Total ({{ $order->payment_method->getLabel() }})</dt><dd>{{ money($order->total) }}</dd></div>

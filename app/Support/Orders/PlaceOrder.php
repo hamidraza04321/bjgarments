@@ -6,6 +6,7 @@ use App\Enums\OrderSource;
 use App\Enums\OrderStatus;
 use App\Enums\PaymentMethod;
 use App\Enums\PaymentStatus;
+use App\Models\Coupon;
 use App\Models\Customer;
 use App\Models\Order;
 use App\Models\OrderEvent;
@@ -54,7 +55,7 @@ class PlaceOrder
             ])->all(),
             $customer,
             $payment,
-            ['source' => OrderSource::Website, 'ip' => $ip],
+            ['source' => OrderSource::Website, 'ip' => $ip, 'coupon' => $this->cart->couponCode()],
         );
 
         $this->cart->clear();
@@ -66,7 +67,7 @@ class PlaceOrder
     /**
      * @param  iterable<array{product_id: int, variant_id: ?int, quantity: int}>  $requested
      * @param  array{customer_name: string, phone: string, email?: ?string, city: string, address: string, notes?: ?string}  $customer
-     * @param  array{source?: OrderSource, user?: ?User, ip?: ?string, shipping?: int|float|string|null, discount?: int|float|string|null, confirmed?: bool, admin_notes?: ?string}  $options
+     * @param  array{source?: OrderSource, user?: ?User, ip?: ?string, shipping?: int|float|string|null, discount?: int|float|string|null, confirmed?: bool, admin_notes?: ?string, coupon?: ?string}  $options
      *
      * @throws OrderException when nothing was asked for or something is not in stock
      */
@@ -158,10 +159,29 @@ class PlaceOrder
 
             $phone = Order::normalizePhone($customer['phone']);
             $email = ($customer['email'] ?? null) ?: null;
-            $discount = min($subtotal, max(0, round((float) ($options['discount'] ?? 0), 2)));
-            $shipping = isset($options['shipping']) && $options['shipping'] !== ''
-                ? max(0, round((float) $options['shipping'], 2))
-                : Cart::shippingFor($subtotal - $discount);
+            $discount = max(0, round((float) ($options['discount'] ?? 0), 2));
+            $coupon = null;
+
+            if (filled($options['coupon'] ?? null)) {
+                // Locked so two orders cannot both take the last use of a limited code.
+                $coupon = Coupon::query()->where('code', Coupon::normalize($options['coupon']))->lockForUpdate()->first()
+                    ?? throw new OrderException('The discount code is not valid any more. Please remove it and try again.');
+
+                try {
+                    $coupon->ensureUsable($subtotal, $phone);
+                } catch (OrderException $e) {
+                    throw new OrderException('Discount code '.$coupon->code.': '.$e->getMessage());
+                }
+
+                $discount += $coupon->discountFor($subtotal);
+            }
+
+            $discount = min($subtotal, $discount);
+            $shipping = match (true) {
+                isset($options['shipping']) && $options['shipping'] !== '' => max(0, round((float) $options['shipping'], 2)),
+                (bool) $coupon?->givesFreeShipping() => 0.0,
+                default => Cart::shippingFor($subtotal - $discount),
+            };
 
             // Keep the customer's latest details on their record.
             $record = Customer::query()->firstOrNew(['phone' => $phone]);
@@ -183,6 +203,8 @@ class PlaceOrder
                 'admin_notes' => ($options['admin_notes'] ?? null) ?: null,
                 'subtotal' => $subtotal,
                 'discount' => $discount,
+                'coupon_id' => $coupon?->id,
+                'coupon_code' => $coupon?->code,
                 'shipping' => $shipping,
                 'total' => round($subtotal - $discount + $shipping, 2),
                 'payment_method' => $payment,
@@ -209,7 +231,8 @@ class PlaceOrder
 
             $order->log(
                 OrderEvent::CREATED,
-                $source === OrderSource::Website ? 'Placed on the website' : 'Entered by staff · '.$source->getLabel(),
+                ($source === OrderSource::Website ? 'Placed on the website' : 'Entered by staff · '.$source->getLabel())
+                    .($coupon ? ' · code '.$coupon->code : ''),
                 $user,
                 to: OrderStatus::Pending,
             );

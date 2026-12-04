@@ -2,8 +2,10 @@
 
 namespace App\Support\Cart;
 
+use App\Models\Coupon;
 use App\Models\Product;
 use App\Models\ProductVariant;
+use App\Support\Orders\OrderException;
 use Illuminate\Contracts\Session\Session;
 use Illuminate\Support\Collection;
 use InvalidArgumentException;
@@ -18,6 +20,11 @@ use InvalidArgumentException;
 class Cart
 {
     private const SESSION_KEY = 'cart';
+
+    private const COUPON_KEY = 'cart_coupon';
+
+    /** The applied code's record, loaded once per request (false = looked up, none). */
+    private Coupon|false|null $coupon = null;
 
     /** @var Collection<int, CartLine>|null */
     private ?Collection $lines = null;
@@ -106,6 +113,80 @@ class Cart
     public function clear(): void
     {
         $this->store([]);
+        $this->removeCoupon();
+    }
+
+    // ---------- Discount code ----------
+
+    /**
+     * Applies a discount code to the cart.
+     *
+     * @throws OrderException when the code does not exist or cannot be used on this cart
+     */
+    public function applyCoupon(string $code, ?string $phone = null): Coupon
+    {
+        $coupon = Coupon::findByCode($code);
+
+        if (! $coupon) {
+            throw new OrderException('This code is not valid.');
+        }
+
+        $coupon->ensureUsable($this->subtotal(), $phone);
+
+        $this->session->put(self::COUPON_KEY, $coupon->code);
+        $this->coupon = $coupon;
+
+        return $coupon;
+    }
+
+    public function removeCoupon(): void
+    {
+        $this->session->forget(self::COUPON_KEY);
+        $this->coupon = false;
+    }
+
+    public function couponCode(): ?string
+    {
+        return $this->session->get(self::COUPON_KEY);
+    }
+
+    /** The applied code, or null when none is applied or it was deleted since. */
+    public function coupon(): ?Coupon
+    {
+        if ($this->coupon === null) {
+            $this->coupon = ($code = $this->couponCode()) ? (Coupon::findByCode($code) ?? false) : false;
+        }
+
+        return $this->coupon ?: null;
+    }
+
+    /** Why the applied code no longer works on this cart (for example the cart got smaller), or null. */
+    public function couponProblem(): ?string
+    {
+        if (! $this->couponCode()) {
+            return null;
+        }
+
+        if (! $coupon = $this->coupon()) {
+            return 'This code is not valid.';
+        }
+
+        try {
+            $coupon->ensureUsable($this->subtotal());
+        } catch (OrderException $e) {
+            return $e->getMessage();
+        }
+
+        return null;
+    }
+
+    public function discount(): float
+    {
+        if (! ($coupon = $this->coupon()) || $this->couponProblem()) {
+            return 0.0;
+        }
+
+        return $coupon->discountFor($this->subtotal());
     }
 
     /**
@@ -180,12 +261,16 @@ class Cart
 
     public function shipping(): float
     {
-        return self::shippingFor($this->subtotal());
+        if ($this->coupon()?->givesFreeShipping() && ! $this->couponProblem()) {
+            return 0.0;
+        }
+
+        return self::shippingFor($this->subtotal() - $this->discount());
     }
 
     public function total(): float
     {
-        return round($this->subtotal() + $this->shipping(), 2);
+        return round($this->subtotal() - $this->discount() + $this->shipping(), 2);
     }
 
     public static function shippingFor(float $subtotal): float

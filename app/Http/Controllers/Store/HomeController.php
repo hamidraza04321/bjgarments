@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Store;
 
 use App\Http\Controllers\Controller;
+use App\Models\Banner;
 use App\Models\Category;
 use App\Models\Collection;
 use App\Models\Product;
@@ -13,6 +14,9 @@ class HomeController extends Controller
 {
     public function __invoke(): View
     {
+        // Admin banners take the top spot; without them the featured collection is the hero.
+        $banners = Banner::query()->live()->orderBy('sort_order')->get();
+
         $hero = Collection::query()
             ->active()
             ->where('is_featured', true)
@@ -79,6 +83,6 @@ class HomeController extends Controller
         $newArrivals = $fullRows($newArrivals);
         $featured = $fullRows($featured);
 
-        return view('store.home', compact('hero', 'heroProducts', 'categories', 'newArrivals', 'featured', 'featuredTitle', 'collections'));
+        return view('store.home', compact('banners', 'hero', 'heroProducts', 'categories', 'newArrivals', 'featured', 'featuredTitle', 'collections'));
     }
 }

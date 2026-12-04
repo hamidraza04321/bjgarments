@@ -39,3 +39,13 @@ if (! function_exists('whatsapp_link')) {
         return 'https://wa.me/'.$number.($message !== '' ? '?text='.rawurlencode($message) : '');
     }
 }
+
+if (! function_exists('store_favicon')) {
+    /** The uploaded browser icon, or the default one. */
+    function store_favicon(): string
+    {
+        $icon = config('store.favicon');
+
+        return $icon ? store_image($icon) : asset('favicon.svg');
+    }
+}

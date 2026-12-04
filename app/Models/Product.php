@@ -55,6 +55,8 @@ class Product extends Model
             'is_active' => 'boolean',
             'is_featured' => 'boolean',
             'is_new_arrival' => 'boolean',
+            'rating_avg' => 'float',
+            'rating_count' => 'integer',
         ];
     }
 
@@ -89,6 +91,22 @@ class Product extends Model
     public function variants(): HasMany
     {
         return $this->hasMany(ProductVariant::class)->orderBy('sort_order');
+    }
+
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class);
+    }
+
+    /** Re-counts the star average from approved reviews. */
+    public function refreshRating(): void
+    {
+        $stats = $this->reviews()->approved()->selectRaw('count(*) as total, avg(rating) as average')->first();
+
+        $this->forceFill([
+            'rating_count' => (int) $stats?->total,
+            'rating_avg' => $stats?->total ? round((float) $stats->average, 2) : null,
+        ])->saveQuietly();
     }
 
     // ---------- Scopes ----------

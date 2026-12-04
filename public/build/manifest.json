@@ -1,0 +1,101 @@
+{
+  "_fonts-lpLbR8rz.css": {
+    "file": "assets/fonts-lpLbR8rz.css",
+    "src": "_fonts-lpLbR8rz.css"
+  },
+  "_playfair-display-500-italic-BFrGFGAj.woff2": {
+    "file": "assets/playfair-display-500-italic-BFrGFGAj.woff2",
+    "src": "_playfair-display-500-italic-BFrGFGAj.woff2"
+  },
+  "_playfair-display-500-italic-CRSb1Pyp.woff": {
+    "file": "assets/playfair-display-500-italic-CRSb1Pyp.woff",
+    "src": "_playfair-display-500-italic-CRSb1Pyp.woff"
+  },
+  "_playfair-display-500-normal-BScSeVwi.woff": {
+    "file": "assets/playfair-display-500-normal-BScSeVwi.woff",
+    "src": "_playfair-display-500-normal-BScSeVwi.woff"
+  },
+  "_playfair-display-500-normal-DIxvyhka.woff2": {
+    "file": "assets/playfair-display-500-normal-DIxvyhka.woff2",
+    "src": "_playfair-display-500-normal-DIxvyhka.woff2"
+  },
+  "_playfair-display-600-italic-BFV_U8S6.woff": {
+    "file": "assets/playfair-display-600-italic-BFV_U8S6.woff",
+    "src": "_playfair-display-600-italic-BFV_U8S6.woff"
+  },
+  "_playfair-display-600-italic-Bvp5b4iR.woff2": {
+    "file": "assets/playfair-display-600-italic-Bvp5b4iR.woff2",
+    "src": "_playfair-display-600-italic-Bvp5b4iR.woff2"
+  },
+  "_playfair-display-600-normal-CZLGqjJe.woff2": {
+    "file": "assets/playfair-display-600-normal-CZLGqjJe.woff2",
+    "src": "_playfair-display-600-normal-CZLGqjJe.woff2"
+  },
+  "_playfair-display-600-normal-CxxueQ0Z.woff": {
+    "file": "assets/playfair-display-600-normal-CxxueQ0Z.woff",
+    "src": "_playfair-display-600-normal-CxxueQ0Z.woff"
+  },
+  "_playfair-display-700-italic-CB566L-e.woff2": {
+    "file": "assets/playfair-display-700-italic-CB566L-e.woff2",
+    "src": "_playfair-display-700-italic-CB566L-e.woff2"
+  },
+  "_playfair-display-700-italic-DgrU7w_p.woff": {
+    "file": "assets/playfair-display-700-italic-DgrU7w_p.woff",
+    "src": "_playfair-display-700-italic-DgrU7w_p.woff"
+  },
+  "_playfair-display-700-normal-Bc_1Q1cG.woff": {
+    "file": "assets/playfair-display-700-normal-Bc_1Q1cG.woff",
+    "src": "_playfair-display-700-normal-Bc_1Q1cG.woff"
+  },
+  "_playfair-display-700-normal-CuDiGg7c.woff2": {
+    "file": "assets/playfair-display-700-normal-CuDiGg7c.woff2",
+    "src": "_playfair-display-700-normal-CuDiGg7c.woff2"
+  },
+  "_poppins-400-normal-BOb3E3N0.woff": {
+    "file": "assets/poppins-400-normal-BOb3E3N0.woff",
+    "src": "_poppins-400-normal-BOb3E3N0.woff"
+  },
+  "_poppins-400-normal-cpxAROuN.woff2": {
+    "file": "assets/poppins-400-normal-cpxAROuN.woff2",
+    "src": "_poppins-400-normal-cpxAROuN.woff2"
+  },
+  "_poppins-500-normal-C8OXljZJ.woff2": {
+    "file": "assets/poppins-500-normal-C8OXljZJ.woff2",
+    "src": "_poppins-500-normal-C8OXljZJ.woff2"
+  },
+  "_poppins-500-normal-DGXqpDMm.woff": {
+    "file": "assets/poppins-500-normal-DGXqpDMm.woff",
+    "src": "_poppins-500-normal-DGXqpDMm.woff"
+  },
+  "_poppins-600-normal-BJdTmd5m.woff": {
+    "file": "assets/poppins-600-normal-BJdTmd5m.woff",
+    "src": "_poppins-600-normal-BJdTmd5m.woff"
+  },
+  "_poppins-600-normal-zEkxB9Mr.woff2": {
+    "file": "assets/poppins-600-normal-zEkxB9Mr.woff2",
+    "src": "_poppins-600-normal-zEkxB9Mr.woff2"
+  },
+  "_poppins-700-normal-BVuQR_eA.woff": {
+    "file": "assets/poppins-700-normal-BVuQR_eA.woff",
+    "src": "_poppins-700-normal-BVuQR_eA.woff"
+  },
+  "_poppins-700-normal-Qrb0O0WB.woff2": {
+    "file": "assets/poppins-700-normal-Qrb0O0WB.woff2",
+    "src": "_poppins-700-normal-Qrb0O0WB.woff2"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-DmwZBSSf.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-DWzVff1M.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  }
+}

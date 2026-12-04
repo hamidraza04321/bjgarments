@@ -5,15 +5,28 @@
 | Store settings
 |--------------------------------------------------------------------------
 |
-| Shop details used by the website. Phase 5 moves these into the admin
-| Settings screen; until then they come from .env so the same code can be
-| set up for another shop without code changes.
+| Default shop details. Everything here that a shop owner would change can
+| be edited in the admin (Settings → Store settings); saved values override
+| these defaults (see App\Support\Settings).
 |
 */
 
 return [
 
     'tagline' => env('STORE_TAGLINE', 'Quality clothing for the whole family'),
+
+    // Uploaded logo (dark, for light backgrounds) and an optional light version
+    // for the footer. Empty: the store name's initials are shown instead.
+    'logo' => null,
+    'logo_light' => null,
+    'logo_subtitle' => 'Clothing',
+    'favicon' => null,
+
+    // Main accent colour of the website (buttons, prices, links).
+    'brand_color' => '#be123c',
+
+    // Text for the thin bar at the top of the website. Empty: shows the free-delivery offer.
+    'announcement' => null,
 
     'currency' => 'Rs',
 
@@ -56,6 +69,12 @@ return [
     'cart' => [
         // Most pieces of one item a customer can order at once.
         'max_quantity' => 10,
+    ],
+
+    'reviews' => [
+        'enabled' => true,
+        // Off: new reviews wait for approval in the admin before they show.
+        'auto_approve' => false,
     ],
 
     'checkout' => [

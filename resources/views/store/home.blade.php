@@ -1,5 +1,8 @@
-<x-layouts::app :description="$hero?->meta_description ?: config('store.tagline')" :image="store_image($heroProducts->first()?->mainImage())">
+<x-layouts::app :description="$hero?->meta_description ?: config('store.tagline')" :image="store_image($banners->first()?->image ?? $heroProducts->first()?->mainImage())">
 
+    @if ($banners->isNotEmpty())
+        <x-store.banner-slider :banners="$banners" />
+    @else
     {{-- Hero --}}
     <section class="relative overflow-hidden">
         <div class="pointer-events-none absolute -top-40 -right-40 size-[38rem] rounded-full bg-brand/5 blur-3xl"></div>
@@ -75,8 +78,9 @@
             @endif
         </div>
     </section>
+    @endif
 
-    <div class="container-x">
+    <div @class(["container-x", "mt-5 sm:mt-8" => $banners->isNotEmpty()])>
         <x-store.trust-strip />
     </div>
 
